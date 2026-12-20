@@ -1,0 +1,95 @@
+{
+  "info": {
+    "_postman_id": "b189b5d3-7096-43ee-90ba-1e746bd697e6",
+    "name": "CharityPlatform_Manual_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60797979",
+    "_collection_link": "https://go.postman.co/collection/60797979-b189b5d3-7096-43ee-90ba-1e746bd697e6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01_Get_Provinces_NoAuth",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Chưa đăng nhập bị chặn (302 Found)\", function () {",
+              "    pm.response.to.have.status(302);",
+              "});",
+              "",
+              "pm.test(\"Thời gian phản hồi dưới 2 giây\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/address/provinces/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "address",
+            "provinces",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02_Admin_Home_NoAuth",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Chưa đăng nhập bị chặn (302 Found)\", function () {",
+              "    pm.response.to.have.status(302);",
+              "});",
+              "",
+              "pm.test(\"Thời gian phản hồi dưới 2 giây\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/trangchu/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "trangchu",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://do-an-tot-nghiep-d0xq.onrender.com/admin"
+    }
+  ]
+}
