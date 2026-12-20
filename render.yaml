@@ -1,0 +1,106 @@
+services:
+  - type: web
+    name: do-an-tot-nghiep
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn doantn.wsgi --log-file -"
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+
+      # --- Domain (điền sau khi biết URL Render, vd https://do-an-tot-nghiep.onrender.com) ---
+      - key: SITE_URL
+        sync: false
+
+      # --- Neon Postgres ---
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+
+      # --- Cloudinary (ảnh) ---
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+
+      # --- Google OAuth / Web3Auth / Biconomy ---
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: WEB3AUTH_CLIENT_ID
+        sync: false
+      - key: WEB3AUTH_NETWORK
+        value: "sapphire_devnet"
+      - key: BICONOMY_BUNDLER_URL
+        sync: false
+      - key: BICONOMY_PAYMASTER_URL
+        sync: false
+
+      # --- PayOS ---
+      - key: PAYOS_CLIENT_ID
+        sync: false
+      - key: PAYOS_API_KEY
+        sync: false
+      - key: PAYOS_CHECKSUM_KEY
+        sync: false
+      - key: PAYOS_PAYOUT_CLIENT_ID
+        sync: false
+      - key: PAYOS_PAYOUT_API_KEY
+        sync: false
+      - key: PAYOS_PAYOUT_CHECKSUM_KEY
+        sync: false
+      - key: PAYOS_PAYOUT_WEBHOOK_SECRET
+        sync: false
+
+      # --- Blockchain (Sepolia) ---
+      - key: SEPOLIA_RPC_URL
+        sync: false
+      - key: ADMIN_PRIVATE_KEY
+        sync: false
+      - key: WALLET_ADDRESS
+        sync: false
+      - key: ALCHEMY_POLICY_ID
+        sync: false
+      - key: CONTRACT_ADDRESS
+        value: "0xD52527f592c200cBf4897De2A494959CF29ec20D"
+      - key: VNDT_TOKEN_ADDRESS
+        value: "0x97323b2b4a76f2AeF61b5d86817E82C93160d16B"
+      - key: ADMIN_GAS_PRICE_GWEI
+        sync: false
+
+      # --- IPFS / Pinata ---
+      - key: PINATA_API_KEY
+        sync: false
+      - key: PINATA_API_SECRET
+        sync: false
+
+      # --- Thanh toán / Webhook khác ---
+      - key: VNPAY_TMN_CODE
+        sync: false
+      - key: VNPAY_HASH_SECRET
+        sync: false
+      - key: VNPAY_URL
+        value: "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html"
+      - key: CASSO_SECRET_KEY
+        sync: false
+      - key: OPENMAP_API_KEY
+        sync: false
+      - key: PLATFORM_FEE
+        value: "0"
